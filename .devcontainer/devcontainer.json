@@ -1,0 +1,28 @@
+{
+  "name": "Python 3 (venv)",
+  "dockerFile": "Dockerfile",
+  "context": ".",
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/.venv/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+          "path": "/bin/bash",
+          "args": ["--login"]
+          }
+        }
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+"postCreateCommand": "bash -c 'source /home/vscode/.venv/bin/activate && uv sync --active'"
+}

@@ -1,0 +1,39 @@
+[project]
+name = "docker-test"
+version = "0.1.0"
+description = "A python project to test dev containers with docker"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.0.0",
+    "sqlalchemy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "pylint",
+    "pytest",
+]
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+exclude = [
+    "/.devcontainer",
+    "/.vscode",
+    "/.venv",
+    "/tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hello_world"]

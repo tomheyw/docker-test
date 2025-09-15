@@ -1,0 +1,13 @@
+# Ignore Python virtual environments
+.venv/
+__pycache__/
+*.pyc
+
+# Ignore VS Code and devcontainer config
+.vscode/
+.devcontainer/
+
+# Ignore other unnecessary files
+*.log
+*.lock
+.DS_Store
